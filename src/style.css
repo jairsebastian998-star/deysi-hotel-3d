@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #1a0b0b;
+    font-family: 'Georgia', serif;
+    color: #fff;
+}
+
+#game-canvas { display: block; width: 100vw; height: 100vh; }
+
+#instructions {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; background: rgba(94, 25, 20, 0.95); /* Rojo vino oscuro */
+    padding: 40px; border: 2px solid #c0c0c0; /* Borde plateado */
+    border-radius: 10px; cursor: pointer; z-index: 10;
+    transition: opacity 0.5s ease;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+#instructions h1 { 
+    color: #ffffff; 
+    font-size: 3rem; 
+    margin-top: 0; 
+    text-shadow: 0 0 10px #ff0000; /* Un toque rojo */
+}
+#instructions p { font-size: 1.5rem; color: #f0f0f0; }
+#instructions small { color: #c0c0c0; }
+
+.hidden { display: none !important; }
+
+#message-overlay {
+    position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%);
+    background: rgba(94, 25, 20, 0.95); border: 2px solid #c0c0c0; 
+    padding: 20px 40px; border-radius: 8px; text-align: center; z-index: 10; 
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    /* Animación */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 1;
+}
+
+/* Cuando tiene la clase hidden, se desvanece y baja un poco */
+#message-overlay.hidden {
+    display: block !important; /* Mantenemos el bloque para animar */
+    opacity: 0;
+    transform: translate(-50%, 20px); /* Baja un poco */
+    pointer-events: none; /* Permite hacer clic a través de él */
+}
+
+#message-text { font-size: 1.2rem; margin-bottom: 15px; color: #ffffff; }
+#close-message {
+    background: #c0c0c0; color: #5e1914; border: none;
+    padding: 8px 20px; cursor: pointer; font-family: inherit; font-size: 1rem; 
+    transition: background 0.3s; font-weight: bold; border-radius: 4px;
+}
+#close-message:hover { background: #ffffff; }
+#instructions {
+    /* ... tus estilos anteriores ... */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#instructions.hidden {
+    display: block !important;
+    opacity: 0;
+    transform: translate(-50%, -40%); /* Sube un poco */
+    pointer-events: none;
+}
+/* ESTILOS DEL MODAL (Extraídos de tu HTML) */
+.modal {
+  display: none; position: fixed; inset: 0; background: rgba(20, 5, 10, 0.9);
+  z-index: 100; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; transition: opacity 0.5s ease; backdrop-filter: blur(8px); pointer-events: auto; 
+}
+.modal.show { display: flex; opacity: 1; }
+.modal-content {
+  background: #2a0b12; color: #f5e6e8; border-radius: 10px; padding: 30px 20px;
+  max-width: 400px; width: 100%; position: relative; max-height: 85vh; overflow-y: auto;
+  transform: scale(0.8) translateY(50px); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid #d4af37; box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+}
+.modal.show .modal-content { transform: scale(1) translateY(0); }
+.close { position: absolute; top: 10px; right: 15px; font-size: 1.8rem; cursor: pointer; color: #ff003c; transition: 0.2s; }
+.close:hover { transform: scale(1.2) rotate(90deg); color: #fff; }
+#modal-title { color: #d4af37; margin-bottom: 15px; font-family: 'Playfair Display', serif; font-size: 1.8rem; border-bottom: 1px solid #d4af37; padding-bottom: 10px; text-align: center; }
+#modal-body { line-height: 1.6; font-size: 1rem; font-family: sans-serif; }
+#modal-body img { max-width: 100%; border-radius: 5px; margin-top: 15px; border: 2px solid #d4af37; }
+.btn-link { display: block; margin: 15px auto 0; padding: 10px 20px; background: #ff003c; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.2s; font-family: 'Playfair Display', serif; text-align: center; width: fit-content; }
+.btn-link:hover { background: #d4af37; color: #000; transform: translateY(-2px); }
+.btn-juego { 
+    display: block; width: 100%; margin: 10px 0; padding: 12px; 
+    background: #ff003c; color: white; border: none; border-radius: 5px; 
+    font-size: 1rem; font-weight: bold; cursor: pointer; 
+    transition: transform 0.2s, background 0.2s; font-family: inherit;
+}
+.btn-juego:hover { background: #d4af37; color: #000; transform: scale(1.02); }
